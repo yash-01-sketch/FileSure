@@ -198,12 +198,23 @@ export interface CompanyAnalysis {
   isVeryLong: boolean;
 }
 
+export interface ErrorSnippetLine {
+  lineNumber: number;
+  text: string;
+  isErrorLine: boolean;
+}
+
 export interface AnalysisFailure {
   ok: false;
   kind: 'invalid_json' | 'invalid_structure' | 'empty_input';
   title: string;
   message: string;
   details?: string;
+  errorLocation?: {
+    line: number;
+    column: number;
+    snippet: ErrorSnippetLine[];
+  };
 }
 
 export type AnalysisResult = CompanyAnalysis | AnalysisFailure;
