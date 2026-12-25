@@ -27,6 +27,7 @@ const INITIAL_JSON = JSON.stringify(TARANGINI_SAMPLE, null, 2);
 
 export default function App() {
   const [rawJsonText, setRawJsonText] = useState<string>(INITIAL_JSON);
+  const [isMalformedPreset, setIsMalformedPreset] = useState(false);
   const [displayUnit, setDisplayUnit] = useState<DisplayUnit>('lakhs');
   const [applySuggestedUnitFix, setApplySuggestedUnitFix] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -48,12 +49,17 @@ export default function App() {
       : 'FileSure — A Company’s Story';
   }, [analysis]);
 
-  const handleApplyJson = useCallback((nextText: string) => {
-    setRawJsonText(nextText);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  const handleApplyJson = useCallback(
+    (nextText: string, options?: { isMalformedPreset?: boolean }) => {
+      setIsMalformedPreset(Boolean(options?.isMalformedPreset));
+      setRawJsonText(nextText);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    []
+  );
 
   const handleResetSample = useCallback(() => {
+    setIsMalformedPreset(false);
     setRawJsonText(INITIAL_JSON);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
@@ -151,6 +157,7 @@ export default function App() {
       {!analysis.ok ? (
         <EmptyOrErrorState
           failure={analysis}
+          isTestSample={isMalformedPreset}
           onResetSample={handleResetSample}
           onOpenDrawer={() => setDrawerOpen(true)}
         />
