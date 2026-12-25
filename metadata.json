@@ -1,0 +1,6 @@
+{
+  "name": "FileSure — A Company’s Story",
+  "description": "Turn raw Indian corporate filings into a clear, readable financial story with automated data quality checks, interactive charts, and JSON export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
