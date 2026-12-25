@@ -62,7 +62,7 @@ Type-check:
 npm run lint
 ```
 
-## Deploying (Vercel / Netlify / GitHub Pages)
+## Deploying (Vercel)
 
 - **Framework preset**: `Vite`
 - **Build command**: `npm run build`
