@@ -155,6 +155,47 @@ function sequenceNum(id: string): number | null {
   return m ? Number(m[1]) : null;
 }
 
+export function extractJsonErrorLocation(
+  input: string,
+  errorMessage: string
+): { line: number; column: number; snippet: { lineNumber: number; text: string; isErrorLine: boolean }[] } | undefined {
+  let line: number | null = null;
+  let column: number | null = null;
+
+  const lineColMatch = /line\s+(\d+)\s+column\s+(\d+)/i.exec(errorMessage);
+  if (lineColMatch) {
+    line = Number(lineColMatch[1]);
+    column = Number(lineColMatch[2]);
+  } else {
+    const posMatch = /position\s+(\d+)/i.exec(errorMessage);
+    if (posMatch) {
+      const pos = Math.min(Number(posMatch[1]), input.length);
+      const before = input.slice(0, pos);
+      const parts = before.split('\n');
+      line = parts.length;
+      column = parts[parts.length - 1].length + 1;
+    }
+  }
+
+  if (line === null || line < 1) return undefined;
+
+  const allLines = input.split('\n');
+  const clampedLine = Math.min(line, allLines.length);
+  const start = Math.max(1, clampedLine - 1);
+  const end = Math.min(allLines.length, clampedLine + 1);
+  const snippet: { lineNumber: number; text: string; isErrorLine: boolean }[] = [];
+
+  for (let ln = start; ln <= end; ln++) {
+    snippet.push({
+      lineNumber: ln,
+      text: allLines[ln - 1] ?? '',
+      isErrorLine: ln === clampedLine,
+    });
+  }
+
+  return { line: clampedLine, column: column ?? 1, snippet };
+}
+
 export function analyzeJsonInput(input: string): AnalysisResult {
   const trimmed = input.trim();
   if (!trimmed) {
@@ -177,6 +218,7 @@ export function analyzeJsonInput(input: string): AnalysisResult {
       title: 'That doesn’t look like valid JSON',
       message: 'Check for missing commas, quotes, or brackets and try again.',
       details: msg,
+      errorLocation: extractJsonErrorLocation(trimmed, msg),
     };
   }
 
