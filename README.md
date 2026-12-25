@@ -1,7 +1,7 @@
 # FileSure — A Company’s Story
 
 A clean, responsive web page that turns raw Indian company filings (JSON) into a readable narrative for business owners, CAs, and lawyers. Built with the made-up **Tarangini Packaging Private Limited** dataset.
-
+###Live Demo --(https://filesure-mocha.vercel.app/#financials)
 ## What it does
 
 - **Plain-English summary** — gives a 1-minute overview of the company’s growth, latest profit/margin, capital, board, and flagged issues.
@@ -73,5 +73,6 @@ npm run lint
 
 - Works automatically for any company JSON following this filing schema (`company`, `filings` with standard fields like `id`, `form`, `filed`, `financial_year`, `unit`, `revenue`, `profit`, etc.).
 - Does not yet parse raw PDF/Excel MCA forms, map arbitrary custom key names, or fetch live records from the MCA portal.
+  
 
 *Note: All company details and figures in the sample dataset are made up.*
